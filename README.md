@@ -1,35 +1,58 @@
-# Online-Fraud-Detection-Using-ML
-# Develop-Online-Payments-Fraud-Detection-system-using-Artificial-Intelligence
-Online Payment is happened, when customers buy something (clothes, shoes) using credit card etc. Online payment systems decrease workload of customers. In online payment system, fraud detection is major challenge, therefore, it is important to develop system to detect fraud customer in advance. The proposed system will detect fraud Customer in advance using Machine Learning techniques.  In this project, students will find appropriate machine learning techniques on Synthetic Financial Datasets for Fraud Detection. 
-Functional Requirements:
-Students will perform all these tasks.
-1.	Data-Collection 
- In this project, students will detect fraud customer behavior ("isFraud") using input features ("type", "amount", "oldbalanceOrg", "newbalanceOrig"). The dataset is already available on Kaggle website. 
-2.	Data-Preparation 
-After collecting the data, you need to transform the dataset in machine learning acceptable format, therefore you will perform different preprocessing steps,
+# 💳 Online Payments Fraud Detection
 
-3.	Pre-processing 
-In pre-processing, first, you will handle missing value, Second, to covert categorical data into numeric form, you will perform hot encoding technique, third, you will normalize data by apply z-score technique. 
-4.	Feature Selection 
-To select best features, you will apply the feature selection method.
-5.	Train & Test Data 
-Dataset will be split into ratio 70% training & 30% testing data sets.
-6.	Machine learning Techniques 
- In this project, you will apply machine learning techniques (e.g. Naïve Bayes, Decision Tree etc.) to predict fraud customer with high accuracy. 
+<p>
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/PyCaret-2.3-FF6F00" alt="PyCaret">
+  <img src="https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Model-Random%20Forest-16a34a" alt="Model">
+</p>
 
-7.	Confusion Matrix 
-To check the performance of ML models, confusion matrix table will be created using python library.
-8. Performance metric  
-Accuracy, precision and F1- score will be used to evaluate the performance of ML models of this projects
- 
-Tools: 
-•	Python (programming language) 
-•	Colab
-•	Machine learning 
+A machine learning system that flags fraudulent online payment transactions, with a **Streamlit** web app for live predictions.
 
-Prerequisite: 
-CS607 Artificial Intelligence
-Note: Related materials will be provided by supervisor  
+Final-year project, Virtual University of Pakistan · Supervisor: Dr. Mushtaq Hussain
 
-Supervisor: 
-Name:  Dr.  Mushtaq Hussain 
+<p align="center"><img src="Financial-fraud-detection-using-Machine-Learning-and-Artificial-Intelligence.jpg" width="600" alt="Fraud detection"></p>
+
+## Problem
+
+Fraud is a major risk for online payment systems. The goal is to predict whether a transaction (`isFraud`) is fraudulent from four features: transaction `type`, `amount`, `oldbalanceOrg` and `newbalanceOrig`.
+
+**Data:** [Synthetic Financial Datasets for Fraud Detection (PaySim)](https://www.kaggle.com/datasets/ealaxi/paysim1) on Kaggle, with 6M+ transactions and a strong class imbalance.
+
+## Pipeline
+
+1. **Exploratory analysis:** transaction-type distribution, fraud share, correlations
+2. **Pre-processing:** drop ID/leakage columns, encode `type`, z-score normalisation
+3. **Feature selection:** done automatically by PyCaret
+4. **Model selection:** `compare_models()` across 15+ classifiers on a 70/30 train/test split
+5. **Evaluation:** confusion matrix, precision, recall, F1
+6. **Deployment:** Streamlit app (`app.py`) with a Heroku-style `Procfile`
+
+## Results (held-out test set, Random Forest)
+
+| Accuracy | AUC | Recall | Precision | F1 |
+|:---:|:---:|:---:|:---:|:---:|
+| 0.9996 | 0.987 | 0.775 | 0.869 | 0.819 |
+
+> Fraud is under 0.2% of all transactions, so **recall, precision and F1** are the meaningful numbers here. Accuracy alone is misleading.
+
+## Run it
+
+```bash
+git clone https://github.com/Mr-UsmanAli/Online-Fraud-Detection-Using-ML.git
+cd Online-Fraud-Detection-Using-ML
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The trained model `rfmodel.pkl` is included. To retrain, open `Training_Notebook.ipynb` (made for Google Colab) and point it at the Kaggle CSV.
+
+## Repository structure
+
+```
+├── app.py                  # Streamlit web app
+├── Training_Notebook.ipynb # EDA, training, evaluation
+├── rfmodel.pkl             # trained PyCaret pipeline
+├── requirements.txt
+├── Procfile / setup.sh     # deployment config
+```
